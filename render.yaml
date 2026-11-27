@@ -1,0 +1,23 @@
+# « Blueprint » Render : décrit le service backend à créer.
+# Render → New → Blueprint → choisir ce dépôt.
+services:
+  - type: web
+    name: academic-copilot-api
+    runtime: docker
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false # Render vous demandera la valeur (jamais écrite dans Git)
+      - key: CORS_ORIGINS
+        sync: false # ex. https://academic-copilot.vercel.app
+      - key: CHAT_MODEL
+        value: gemini-3.5-flash
+      - key: EMBEDDING_MODEL
+        value: gemini-embedding-001
+      - key: ADMIN_TOKEN
+        generateValue: true # Render génère un code secret (visible dans Environment)
+      - key: CHAT_RATE_LIMIT
+        value: "15"

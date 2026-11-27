@@ -1,0 +1,25 @@
+# Secrets — ne jamais publier
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Données générées (index FAISS, registre)
+backend/storage/
+
+# Node / Vite
+node_modules/
+dist/
+
+# Éditeurs / OS / outils locaux
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.claude/
